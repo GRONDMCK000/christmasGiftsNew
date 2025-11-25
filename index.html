@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas Gift Survey</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      padding: 0;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      color: #c0392b;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+    button {
+      background-color: #c0392b;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover {
+      background-color: #e74c3c;
+    }
+    .result {
+      background-color: #fff;
+      padding: 10px;
+      margin-top: 15px;
+      border-radius: 5px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Christmas Gift Survey</h1>
+
+  <label for="name">Your Name:</label>
+  <input type="text" id="name" placeholder="Type your name">
+
+  <label for="gift">What would you like for Christmas?</label>
+  <select id="gift">
+    <option value="">--Select an option--</option>
+    <option value="Toys/Games">Toys/Games</option>
+    <option value="Clothes">Clothes</option>
+    <option value="Electronics">Electronics</option>
+    <option value="Books">Books</option>
+    <option value="Gift Cards">Gift Cards</option>
+    <option value="Other">Other</option>
+  </select>
+
+  <button onclick="saveSurvey()">Submit</button>
+
+  <div class="result" id="savedResult"></div>
+
+  <script>
+    // Load saved survey if exists
+    window.onload = function() {
+      const savedData = JSON.parse(localStorage.getItem('giftSurvey'));
+      if(savedData) {
+        document.getElementById('name').value = savedData.name;
+        document.getElementById('gift').value = savedData.gift;
+        showResult(savedData);
+      }
+    }
+
+    function saveSurvey() {
+      const name = document.getElementById('name').value.trim();
+      const gift = document.getElementById('gift').value;
+
+      if(!name || !gift) {
+        alert('Please fill out both fields!');
+        return;
+      }
+
+      const surveyData = { name, gift };
+      localStorage.setItem('giftSurvey', JSON.stringify(surveyData));
+      showResult(surveyData);
+    }
+
+    function showResult(data) {
+      document.getElementById('savedResult').innerHTML = 
+        `<strong>Saved:</strong> ${data.name} wants: ${data.gift}`;
+    }
+  </script>
+
+</body>
+</html>
